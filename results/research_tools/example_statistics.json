@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "kind": "reference_descriptive_statistics_with_hypothetical_binomial_model",
+  "source": {
+    "accession_version": "NC_002008.4",
+    "organism": "Canis lupus familiaris",
+    "region": {
+      "start_1based": 1,
+      "end_1based": 40,
+      "length_bp": 40,
+      "coordinate_convention": "1-based inclusive; no origin wrapping"
+    },
+    "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NC_002008.4",
+    "source_fasta_sha256": "5f6395ec47011d7e89e43b06903944e6a5b62a1da47c3402369fad9afddc20d7",
+    "sequence_5_to_3": "GTTAATGTAGCTTAATTAATAAAGCAAGGCACTGAAAATG"
+  },
+  "window": {
+    "start_1based": 1,
+    "end_1based": 40,
+    "sequence_5_to_3": "GTTAATGTAGCTTAATTAATAAAGCAAGGCACTGAAAATG"
+  },
+  "confidence_percent": 95,
+  "interval_method": "Wilson score, no continuity correction; pointwise",
+  "null_gc_probability": 0.5,
+  "composition": [
+    {
+      "bases": "A",
+      "count": 17,
+      "proportion": 0.425,
+      "wilson_interval": [
+        0.28509392559950375,
+        0.5780493145800892
+      ]
+    },
+    {
+      "bases": "C",
+      "count": 4,
+      "proportion": 0.1,
+      "wilson_interval": [
+        0.03957952868260638,
+        0.23051775227522298
+      ]
+    },
+    {
+      "bases": "G",
+      "count": 8,
+      "proportion": 0.2,
+      "wilson_interval": [
+        0.10499989725437704,
+        0.347573063463995
+      ]
+    },
+    {
+      "bases": "T",
+      "count": 11,
+      "proportion": 0.275,
+      "wilson_interval": [
+        0.16108016247667337,
+        0.42834955806210573
+      ]
+    },
+    {
+      "bases": "GC",
+      "count": 12,
+      "proportion": 0.3,
+      "wilson_interval": [
+        0.18074845229746528,
+        0.45430018818144935
+      ]
+    }
+  ],
+  "expected_gc_count": 20,
+  "two_sided_binomial_pvalue": 0.016589003374974747,
+  "binomial_pmf": [
+    9.094947017729282e-13,
+    3.6379788070917175e-11,
+    7.094058673828841e-10,
+    8.985807653516521e-9,
+    8.311872079502791e-8,
+    5.984547897242019e-7,
+    0.0000034909862733911774,
+    0.000016956219042185762,
+    0.0000699444035490161,
+    0.00024869121261872384,
+    0.0007709427591180452,
+    0.0021025711612310334,
+    0.005081213639641669,
+    0.010944152454612794,
+    0.021106579733896135,
+    0.036584738205419944,
+    0.057163653445968854,
+    0.08070162839430886,
+    0.10311874739272792,
+    0.11940065487579006,
+    0.1253706876195796,
+    0.11940065487579006,
+    0.10311874739272756,
+    0.08070162839430858,
+    0.05716365344596865,
+    0.03658473820541981,
+    0.021106579733896062,
+    0.010944152454612756,
+    0.005081213639641651,
+    0.002102571161231024,
+    0.0007709427591180431,
+    0.00024869121261872297,
+    0.00006994440354901585,
+    0.000016956219042185704,
+    0.0000034909862733911647,
+    5.984547897241998e-7,
+    8.311872079502761e-8,
+    8.985807653516521e-9,
+    7.094058673828816e-10,
+    3.6379788070917175e-11,
+    9.09494701772925e-13
+  ],
+  "assumptions": "Fixed fully observed window; hypothetical iid Bernoulli bases with constant p. Not a random biological sample, joint interval, or confirmed biological anomaly. Exploratory choices and multiplicity are not corrected."
+}

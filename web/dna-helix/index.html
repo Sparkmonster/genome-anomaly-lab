@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a real dog mitochondrial DNA sequence through a simplified interactive 3D double helix.">
+  <title>DNA Explorer · Genome Anomaly Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='27'%3E🧬%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./research.css">
+  <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Genome Anomaly Lab home"><span class="brand-mark" aria-hidden="true">⌬</span> GENOME ANOMALY LAB</a>
+    <span class="workspace-label">SEQUENCE EXPLORER <span class="version">/ 01</span></span>
+    <a class="source-link" id="source-link" href="https://www.ncbi.nlm.nih.gov/nuccore/NC_002008.4" target="_blank" rel="noreferrer">NCBI source record</a>
+  </header>
+
+  <main>
+    <section class="heading">
+      <div><p class="eyebrow">FROM SEQUENCE TO STRUCTURE ILLUSTRATION</p><h1>A closer look at DNA<span>.</span></h1></div>
+      <p class="intro">Real genomic letters.<br>A helix you can explore.</p>
+    </section>
+
+    <div class="workspace">
+      <aside class="dataset panel">
+        <p class="eyebrow">THE DATASET</p>
+        <h2 id="common-name">Domestic dog</h2>
+        <p class="latin" id="organism">Loading reference…</p>
+        <div class="tag">MITOCHONDRIAL DNA</div>
+        <dl class="metadata">
+          <div><dt>Reference</dt><dd id="accession">—</dd></div>
+          <div><dt>Region · 1-based</dt><dd id="region">—</dd></div>
+          <div><dt>Base pairs</dt><dd id="length">—</dd></div>
+          <div><dt>Fragment GC</dt><dd id="gc">—</dd></div>
+        </dl>
+        <div class="legend"><p class="eyebrow">NUCLEOTIDE KEY</p>
+          <div><span class="base-key a">A</span><span>Adenine</span><span class="pairs-with">pairs with T</span></div>
+          <div><span class="base-key t">T</span><span>Thymine</span><span class="pairs-with">pairs with A</span></div>
+          <div><span class="base-key c">C</span><span>Cytosine</span><span class="pairs-with">pairs with G</span></div>
+          <div><span class="base-key g">G</span><span>Guanine</span><span class="pairs-with">pairs with C</span></div>
+        </div>
+        <p class="dataset-note">Reference letters come from the saved NCBI sequence. The opposite strand is computed by complementary pairing.</p>
+      </aside>
+
+      <section class="viewport" aria-label="Interactive DNA double helix">
+        <div class="viewport-heading"><span class="view-label">DOUBLE HELIX <span>/ 3D VIEW</span></span><span class="model-tag">EDUCATIONAL MODEL</span></div>
+        <div id="scene" tabindex="0" aria-label="DNA model. Drag to rotate, scroll or pinch to zoom. Use the view buttons for keyboard control."></div>
+        <div id="status" class="status" role="status">Loading sequence and 3D scene…</div>
+        <div class="viewport-bottom"><span>Drag to rotate · Scroll to zoom</span><div class="view-actions">
+          <button id="zoom-in" title="Zoom in" aria-label="Zoom in" disabled>+</button>
+          <button id="zoom-out" title="Zoom out" aria-label="Zoom out" disabled>−</button>
+          <button id="turn" title="Rotate view by 30 degrees" aria-label="Rotate view by 30 degrees" disabled>Rotate</button>
+          <button id="reset" disabled>Reset view</button>
+        </div></div>
+      </section>
+
+      <aside class="inspector panel">
+        <p class="eyebrow">PAIR INSPECTOR</p><h2>Every letter matters.</h2>
+        <p class="muted">Select a position below or a nucleotide in the model.</p>
+        <div class="pair-position">REFERENCE POSITION <strong id="selected-position">—</strong></div>
+        <div class="pair-display" aria-live="polite" aria-atomic="true"><span id="selected-base" class="selected-base">—</span><span class="pair-bond" aria-hidden="true">···</span><span id="selected-complement" class="selected-base">—</span></div>
+        <div class="strand-key"><span>Reference</span><span>Complement</span></div>
+        <p id="pair-description" class="pair-description">Loading base pair…</p>
+        <div class="controls">
+          <label><input type="checkbox" id="spin" disabled> Slowly rotate</label>
+          <label><input type="checkbox" id="labels" checked disabled> Show base letters</label>
+        </div>
+        <div class="model-note"><p class="eyebrow">A SCIENTIFIC DISTINCTION</p><p>Real sequence. Illustrative shape.</p><span>This is an idealized, right-handed helix with antiparallel strands—not measured or predicted atomic coordinates.</span></div>
+      </aside>
+    </div>
+
+    <section class="sequence-panel" aria-labelledby="sequence-title">
+      <div class="sequence-heading"><div><p class="eyebrow" id="sequence-title">EXPLORE THE SEQUENCE</p><p>Choose a base pair to highlight it in 3D.</p></div><span class="sequence-coordinate" id="sequence-coordinate">Loading region…</span></div>
+      <div class="sequence-scroll"><div class="sequence-lines">
+        <div class="strand-label"><span>Reference</span><strong>5′</strong></div><div id="reference-row" class="base-row"></div><strong class="strand-end">3′</strong>
+        <div class="strand-label"><span>Complement</span><strong>3′</strong></div><div id="complement-row" class="base-row"></div><strong class="strand-end">5′</strong>
+      </div></div>
+    </section>
+
+    <section class="research-section" id="statistics" aria-labelledby="statistics-title">
+      <div class="research-heading"><div><p class="eyebrow">STEP 3 · STATISTICAL INVESTIGATIONS</p><h2 id="statistics-title">From letters to probability.</h2><p>Explore a reference window and an idealized random-base model.</p></div><span class="research-badge">REAL REFERENCE · MODEL-BASED INFERENCE</span></div>
+      <p id="research-status" class="research-message" role="status">Loading research tools…</p>
+      <div class="research-grid"><div class="research-card">
+        <h3>Choose your investigation</h3><form id="stats-form"><fieldset id="stats-fields" disabled>
+          <div class="field-pair"><label for="stats-start">First reference position<input id="stats-start" type="number" min="1" step="1" value="1" required></label><label for="stats-confidence">Confidence level<span class="select-wrap"><select id="stats-confidence"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></span></label></div>
+          <label for="stats-length">Window size <output id="stats-length-label">40 bases</output><input id="stats-length" type="range" min="1" max="40" value="40"></label>
+          <label for="stats-null">Hypothesized GC probability <output id="stats-null-label">50%</output><input id="stats-null" type="range" min="0" max="100" value="50" step="1"></label>
+        </fieldset></form>
+        <p class="method-note">Each hypothetical base is a Bernoulli trial: GC or AT. With independent trials and constant GC probability p₀, the GC count X follows Binomial(n, p₀).</p>
+        <div class="metric-grid" id="stats-metrics" aria-live="polite"></div><div class="interval-visual" id="gc-interval"></div>
+        <p class="method-note">The line shows a Wilson interval for an unknown GC probability under the sampling model, not a range for the observed GC count.</p>
+      </div><div class="research-card">
+        <div class="card-heading"><h3>Observed composition</h3><span id="stats-region" class="muted">—</span></div>
+        <div class="table-scroll"><table><caption>Reference-window composition and pointwise Wilson intervals</caption><thead><tr><th>Bases</th><th>Count</th><th>Proportion</th><th id="ci-column">95% interval</th></tr></thead><tbody id="composition-body"></tbody></table></div>
+        <p class="method-note">Intervals are pointwise, not simultaneous. A/C/G/T proportions sum to 100%; GC combines G and C.</p>
+        <h3 class="chart-heading">GC count under the null model</h3><div id="binomial-chart" class="research-chart"></div><p id="binomial-explanation" class="method-note"></p>
+        <details><summary>Inspect the probability table</summary><div class="table-scroll probability-table"><table><caption>Probability of each possible GC count</caption><thead><tr><th>GC count k</th><th>P(X = k)</th></tr></thead><tbody id="probability-body"></tbody></table></div></details>
+      </div></div>
+      <div class="assumptions"><strong>What this can tell us</strong><p>The reference window is fully observed: its GC fraction is known exactly. These intervals and the two-sided binomial p-value illustrate an independent, constant-probability model. Genomic positions can be dependent and composition can vary. This fragment is not a random sample of dogs. Selecting windows or p₀ after seeing results is exploratory, not a confirmatory biological test.</p><p>A 95% interval procedure aims for roughly 95% coverage over repeated samples under its model; it does not give a 95% probability for a fixed parameter in this particular interval. The exact binomial test and approximate Wilson interval need not agree at a cutoff.</p><a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm" target="_blank" rel="noreferrer">Wilson intervals · NIST</a> / <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html" target="_blank" rel="noreferrer">Binomial test · SciPy</a></div>
+      <button class="research-button secondary" id="download-stats" disabled>Download statistics JSON</button>
+    </section>
+    <section class="research-section" id="mutation-lab" aria-labelledby="mutation-title">
+      <div class="research-heading"><div><p class="eyebrow">STEP 4 · CONTROLLED MUTATION EXPERIMENTS</p><h2 id="mutation-title">Change a sequence. Track every edit.</h2><p>Reproducible, uniform-probability experiments from the exported reference.</p></div><span class="research-badge synthetic">SYNTHETIC EXPERIMENT</span></div>
+      <div class="research-grid"><div class="research-card"><h3>Experiment parameters</h3><p class="method-note">Uses the entire exported fragment, independently of the statistical window. The helix above continues to show the real reference.</p>
+        <form id="mutation-form"><fieldset id="mutation-fields" disabled>
+          <div class="preset-buttons" aria-label="Mutation presets"><button type="button" data-preset="mixed">Mixed edits</button><button type="button" data-preset="substitution">Substitutions</button><button type="button" data-preset="insertion">Insertions</button><button type="button" data-preset="deletion">Deletions</button><button type="button" data-preset="none">No edits</button></div>
+          <label for="mutation-substitution">Substitution probability per original base (%)<input id="mutation-substitution" type="number" min="0" max="100" step="0.1" value="10" required></label>
+          <label for="mutation-deletion">Deletion probability per original base (%)<input id="mutation-deletion" type="number" min="0" max="100" step="0.1" value="5" required></label>
+          <label for="mutation-insertion">Insertion probability per original gap (%)<input id="mutation-insertion" type="number" min="0" max="100" step="0.1" value="5" required></label>
+          <div class="field-pair"><label for="mutation-seed">Random seed<input id="mutation-seed" type="number" min="0" max="4294967295" step="1" value="2026" required></label><label for="mutation-replicates">Replicates<input id="mutation-replicates" type="number" min="1" max="2000" step="1" value="500" required></label></div>
+          <button type="submit" class="research-button" id="run-mutations">Run experiment</button>
+        </fieldset></form><p id="mutation-status" class="research-message" role="status">Run an experiment to generate a synthetic sequence.</p>
+        <details><summary>How this mutation model works</summary><p>At each original base, choose deletion with pD, substitution with pS, or unchanged with 1 − pD − pS. Require pD + pS ≤ 1. Substitutions choose uniformly among the other three letters.</p><p>Independently, each of the n + 1 original gaps can receive one inserted base with pI. Inserted letters are uniform A/C/G/T. No cascading edits occur. Edit logs always use original coordinates.</p><p>Expected counts per replicate: substitutions = n·pS; deletions = n·pD; insertions = (n+1)·pI. Expected final length = n − n·pD + (n+1)·pI. Substitution and deletion counts are negatively associated; their marginal counts are binomial.</p><p>Generator: Mulberry32; engine <code>uniform-mutations-v1-mulberry32</code>. Replicates use one continuous pseudo-random stream and each starts from the original reference. These demonstration probabilities are not biological mutation-rate estimates. Hotspots and nonuniform rates belong to a later model.</p></details>
+      </div><div class="research-card"><h3>Expected versus observed</h3><p id="batch-label" class="method-note">No experiment yet.</p><div class="table-scroll"><table><caption>Event counts per replicate and pooled event-rate intervals</caption><thead><tr><th>Outcome</th><th>Expected / run</th><th>Observed mean / run</th><th>95% rate interval</th></tr></thead><tbody id="mutation-comparison"></tbody></table></div><p class="method-note">Rate intervals pool eligible original bases (or gaps) across simulated replicates. They describe this simulation, not natural mutation rates. Expected and observed counts need not match.</p><div id="length-chart" class="research-chart"></div><p id="length-summary" class="method-note"></p></div></div>
+      <div class="research-card preview-card" id="mutation-preview" hidden><div class="card-heading"><h3>Replicate 1 · synthetic sequence</h3><button class="research-button secondary" id="download-mutations" disabled>Download experiment JSON</button></div><div class="metric-grid" id="preview-metrics"></div><div class="edit-legend"><span class="edit-substitution">Substitution</span><span class="edit-insertion">Insertion</span><span class="edit-deletion">Deletion</span><span>– = gap</span></div><div id="mutation-alignment" class="mutation-alignment" aria-label="Aligned reference and simulated result"></div><p id="mutated-sequence" class="sequence-output"></p><p id="mutated-complement" class="sequence-output"></p><p class="method-note">Aligned rows use original coordinates with extra columns for insertions. Results have their own 1-based positions. Inserted bases have gap anchors, not invented reference coordinates.</p><details open><summary id="edit-log-heading">Edit log</summary><div class="table-scroll edit-table"><table><caption>All edits in replicate 1, using original coordinates</caption><thead><tr><th>Event</th><th>Original position or gap</th><th>From</th><th>To</th></tr></thead><tbody id="edit-log"></tbody></table></div></details></div>
+    </section>
+    <footer><span>Python sequence → JSON → Three.js + research tools</span><p>Reference data and synthetic experiments are labeled separately</p><a href="./data/dna.json" target="_blank" rel="noreferrer">View sequence JSON</a></footer>
+    <noscript><p class="error">Enable JavaScript to use the 3D viewer. The sequence remains available in the JSON file.</p></noscript>
+  </main>
+  <script type="module" src="./app.js?v=research-v1.1"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "accession_version": "NC_002008.4",
+  "organism": "Canis lupus familiaris",
+  "description": "Canis lupus familiaris mitochondrion, complete genome",
+  "length_bp": 16727,
+  "topology": "circular",
+  "record_date": "03-APR-2023",
+  "source_record": "https://www.ncbi.nlm.nih.gov/nuccore/NC_002008.4",
+  "selection_reason": "One complete, versioned animal mitochondrial RefSeq for introductory sequence analysis; convenience selection, not a representative sample of dogs.",
+  "source_usage_policy": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+  "attribution_note": "Cite the NCBI accession and original publications listed in the saved GenBank record. Check applicable source terms before redistribution; public access alone is not a blanket license claim.",
+  "files": [
+    {
+      "filename": "NC_002008.4.fasta",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_002008.4&rettype=fasta&retmode=text&tool=genome_anomaly_lab",
+      "retrieved_at_utc": "2026-11-23T06:49:01.810805+00:00",
+      "sha256": "5f6395ec47011d7e89e43b06903944e6a5b62a1da47c3402369fad9afddc20d7"
+    },
+    {
+      "filename": "NC_002008.4.gb",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_002008.4&rettype=gbwithparts&retmode=text&tool=genome_anomaly_lab",
+      "retrieved_at_utc": "2026-11-23T06:49:02.485322+00:00",
+      "sha256": "f5909eb664843c7e3ae6c15b7df59038eec52f1e8df66c7bc50066c167edd88d"
+    }
+  ]
+}

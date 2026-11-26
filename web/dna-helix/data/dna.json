@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "organism": "Canis lupus familiaris",
+  "common_name": "Domestic dog",
+  "accession_version": "NC_002008.4",
+  "description": "Canis lupus familiaris mitochondrion, complete genome",
+  "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NC_002008.4",
+  "source_fasta_sha256": "5f6395ec47011d7e89e43b06903944e6a5b62a1da47c3402369fad9afddc20d7",
+  "source_retrieved_at_utc": "2026-11-23T06:49:01.810805+00:00",
+  "reference_length_bp": 16727,
+  "region": {
+    "start_1based": 1,
+    "end_1based": 40,
+    "length_bp": 40,
+    "coordinate_convention": "1-based inclusive; no origin wrapping"
+  },
+  "sequence_5_to_3": "GTTAATGTAGCTTAATTAATAAAGCAAGGCACTGAAAATG",
+  "complement_3_to_5": "CAATTACATCGAATTAATTATTTCGTTCCGTGACTTTTAC",
+  "reverse_complement_5_to_3": "CATTTTCAGTGCCTTGCTTTATTAATTAAGCTACATTAAC",
+  "pairs": [
+    {
+      "position_1based": 1,
+      "reference_base": "G",
+      "complementary_base": "C"
+    },
+    {
+      "position_1based": 2,
+      "reference_base": "T",
+      "complementary_base": "A"
+    },
+    {
+      "position_1based": 3,
+      "reference_base": "T",
+      "complementary_base": "A"
+    },
+    {
+      "position_1based": 4,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 5,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 6,
+      "reference_base": "T",
+      "complementary_base": "A"
+    },
+    {
+      "position_1based": 7,
+      "reference_base": "G",
+      "complementary_base": "C"
+    },
+    {
+      "position_1based": 8,
+      "reference_base": "T",
+      "complementary_base": "A"
+    },
+    {
+      "position_1based": 9,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 10,
+      "reference_base": "G",
+      "complementary_base": "C"
+    },
+    {
+      "position_1based": 11,
+      "reference_base": "C",
+      "complementary_base": "G"
+    },
+    {
+      "position_1based": 12,
+      "reference_base": "T",
+      "complementary_base": "A"
+    },
+    {
+      "position_1based": 13,
+      "reference_base": "T",
+      "complementary_base": "A"
+    },
+    {
+      "position_1based": 14,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 15,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 16,
+      "reference_base": "T",
+      "complementary_base": "A"
+    },
+    {
+      "position_1based": 17,
+      "reference_base": "T",
+      "complementary_base": "A"
+    },
+    {
+      "position_1based": 18,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 19,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 20,
+      "reference_base": "T",
+      "complementary_base": "A"
+    },
+    {
+      "position_1based": 21,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 22,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 23,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 24,
+      "reference_base": "G",
+      "complementary_base": "C"
+    },
+    {
+      "position_1based": 25,
+      "reference_base": "C",
+      "complementary_base": "G"
+    },
+    {
+      "position_1based": 26,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 27,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 28,
+      "reference_base": "G",
+      "complementary_base": "C"
+    },
+    {
+      "position_1based": 29,
+      "reference_base": "G",
+      "complementary_base": "C"
+    },
+    {
+      "position_1based": 30,
+      "reference_base": "C",
+      "complementary_base": "G"
+    },
+    {
+      "position_1based": 31,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 32,
+      "reference_base": "C",
+      "complementary_base": "G"
+    },
+    {
+      "position_1based": 33,
+      "reference_base": "T",
+      "complementary_base": "A"
+    },
+    {
+      "position_1based": 34,
+      "reference_base": "G",
+      "complementary_base": "C"
+    },
+    {
+      "position_1based": 35,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 36,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 37,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 38,
+      "reference_base": "A",
+      "complementary_base": "T"
+    },
+    {
+      "position_1based": 39,
+      "reference_base": "T",
+      "complementary_base": "A"
+    },
+    {
+      "position_1based": 40,
+      "reference_base": "G",
+      "complementary_base": "C"
+    }
+  ],
+  "model": {
+    "kind": "Simplified educational B-DNA-style double helix",
+    "handedness": "right-handed",
+    "base_pairs_per_turn": 10.5,
+    "rise_per_base_pair_nm": 0.34,
+    "radius_nm": 1.0,
+    "limitations": "Sequence-derived illustration, not measured or predicted molecular coordinates. Spheres represent bases, not atoms; connectors do not depict individual hydrogen bonds. Equal opposing backbones omit major/minor groove geometry, sugars, phosphates, and sequence-dependent conformation. Strand directions are antiparallel. The complement is computed, not separately observed."
+  }
+}

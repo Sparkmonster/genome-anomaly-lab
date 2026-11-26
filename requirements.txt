@@ -1,0 +1,8 @@
+# Initial research environment; exact installed versions go in requirements-lock.txt.
+jupyterlab
+ipykernel
+biopython
+numpy
+pandas
+scipy
+matplotlib

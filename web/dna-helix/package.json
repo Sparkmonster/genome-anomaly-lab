@@ -1,0 +1,15 @@
+{
+  "name": "genome-anomaly-lab-dna-helix",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Educational Three.js DNA viewer driven by a verified Python sequence export",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build-pages.mjs",
+    "check:pages": "node scripts/check-pages.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}
